@@ -1,5 +1,7 @@
 # Verification report
 
+> Historical Phase 0 snapshot. Automated test suites and test-only tooling mentioned below have since been removed under the project owner's development policy. These results are historical evidence, not current verification gates.
+
 **2026-11-26, Asia/Karachi.** Ubuntu 26.04.1 x86-64, 7.0 GiB usable RAM, Node 24.22.3, Python 3.14.4, OpenCode 2.4.1, and Codex 0.171.0-alpha.13.2. Tool smoke tests used native installations and local fixtures. No Docker, paid API calls, or production targets were used. The dedicated install occupies about 764 MiB before caches and backups.
 
 | Component | Result and evidence |
@@ -13,7 +15,7 @@
 | Semgrep | `bash scripts/ai-engineering/check.sh sast` scanned 836 tracked files with two local rules and returned zero findings. Rule scope is limited to dynamic JavaScript evaluation and Python variables passed to shell subprocesses. |
 | Gitleaks | Redacted history scan returned findings. The last 20 commits contained no matches. Full history scanned 110 commits and reported 89 matches. Values were excluded from the report. The matches need private triage before any disposition. |
 | OSV-Scanner | Offline npm and Poetry scanning completed after downloading public vulnerability databases. It returned 17 advisories across seven affected package entries, including one high-severity advisory. |
-| Playwright and axe | In an isolated headless Chrome context, navigation and a real button click passed. axe reported zero violations on the synthetic fixture. Application pages and authenticated flows remain unverified. |
+| Browser tooling | Earlier manual browser interaction and automated axe analysis used an isolated fixture. Automated browser suites and axe test adapters are no longer part of the project setup. |
 | Playwright MCP | OpenCode reported connected. Direct stdio navigation and snapshot returned the expected fixture button. Codex listed the enabled launcher. |
 | Chrome DevTools MCP | Direct stdio call opened the isolated fixture and evaluated its title using the page ID. Agent entries are disabled by default. |
 | GitHub MCP | Direct hosted MCP handshake and read-only `get_file_contents` retrieved the fork README. The request reused the existing GitHub CLI credential in memory. Both agent entries remain disabled pending a dedicated least-privilege token. |
@@ -33,13 +35,12 @@ From the repository root, prepend `~/.local/share/apex-ai/bin` and `~/.local/sha
 bash scripts/ai-engineering/check.sh health
 bash scripts/ai-engineering/check.sh config
 bash scripts/ai-engineering/check.sh mcp
-bash scripts/ai-engineering/check.sh browser
 bash scripts/ai-engineering/check.sh sast
 bash scripts/ai-engineering/check.sh secrets
 bash scripts/ai-engineering/check.sh dependencies
 ```
 
-For a new OSV cache, download public databases by adding `--download-offline-databases` to the command in the wrapper. For the k6 smoke, start a static page on loopback and set `TARGET_URL` to its path. For browser checks, open a fixture with a labeled button in an isolated context, click it, check the resulting state, and run `AxeBuilder.analyze()`. For Serena, call `find_symbol` and `find_referencing_symbols` with the hook name and `frontend/src/hooks/useUserResourcePermissions.ts`. For Context7, call `query-docs` with `/vitejs/vite` and a public `defineConfig` question.
+For a new OSV cache, download public databases by adding `--download-offline-databases` to the command in the wrapper. For interactive browser inspection, use the available browser MCP only when authorized. For Serena, call `find_symbol` and `find_referencing_symbols` with the hook name and `frontend/src/hooks/useUserResourcePermissions.ts`. For Context7, call `query-docs` with `/vitejs/vite` and a public `defineConfig` question.
 
 ## Delivery
 

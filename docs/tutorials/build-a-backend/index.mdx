@@ -59,7 +59,6 @@ docs/examples/reference-backend/
 ├── assets/             a sample PDF and an SVG chart, made for this backend
 ├── python/             main.py and requirements.txt
 ├── typescript/         main.ts and package.json
-└── test/               the test that compares the answers of the two versions
 ```
 
 The two versions read the same `widgets.json`, `apps.json` and `data.json`. Only their code is different.
@@ -111,13 +110,3 @@ To check the backend, open [http://localhost:5050/widgets.json](http://localhost
 7. Open **Apps** and select **Reference backend tour**.
 
 FINOS Workspace creates a dashboard with three tabs: Widget types, Parameters and Linked widgets. The widget catalog shows all the other widgets in the category **Reference backend**.
-
-### Test it
-
-The test starts the two versions and sends the same requests to each. It sends a request to the endpoint of each widget, with variants of the parameters, errors and the form. The test fails if an answer is different.
-
-Install the Python packages first. Then run this command in `docs/examples/reference-backend`:
-
-```bash
-PYTHON=python/.venv/bin/python node --test test/parity.test.mjs
-```

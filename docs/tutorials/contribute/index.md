@@ -9,12 +9,11 @@ sidebar_position: 0
 
 Guides for people who change FINOS Workspace itself.
 
-Before you open a pull request, read [CONTRIBUTING.md](https://github.com/finos-labs/finos-workspace/blob/develop/CONTRIBUTING.md) and the [code of conduct](https://github.com/finos-labs/finos-workspace/blob/develop/CODE_OF_CONDUCT.md). To report a vulnerability, follow [SECURITY.md](https://github.com/finos-labs/finos-workspace/blob/develop/SECURITY.md). [MAINTAINERS.md](https://github.com/finos-labs/finos-workspace/blob/develop/MAINTAINERS.md) lists who reviews changes.
+For upstream FINOS contributions, read [CONTRIBUTING.md](https://github.com/finos-labs/finos-workspace/blob/develop/CONTRIBUTING.md) and the [code of conduct](https://github.com/finos-labs/finos-workspace/blob/develop/CODE_OF_CONDUCT.md). To report a vulnerability, follow [SECURITY.md](https://github.com/finos-labs/finos-workspace/blob/develop/SECURITY.md). [MAINTAINERS.md](https://github.com/finos-labs/finos-workspace/blob/develop/MAINTAINERS.md) lists upstream maintainers.
 
 | Task | Guide |
 |---|---|
 | Run the stack while you change the code | [Run the development stack](run-the-development-stack.md) |
-| Run the tests | [Run the tests](run-the-tests.md) |
 | Change the database | [Add a database migration](add-a-database-migration.md) |
 | Add an icon to the web app | [Add an icon](add-an-icon.md) |
 | Change the documentation | [Write and preview documentation](write-docs.md) |

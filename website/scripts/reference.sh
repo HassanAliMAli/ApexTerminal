@@ -5,9 +5,6 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 (
   cd "$root/backend-api/backend"
-  while IFS= read -r setting; do
-    export "$setting"
-  done < <(sed -n 's/^    \([A-Z_]*=.*\)$/\1/p' pytest.ini)
   "${BACKEND_PYTHON:-python3.13}" -m scripts.export_reference_data
 )
 

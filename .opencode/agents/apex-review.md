@@ -10,4 +10,4 @@ permissions:
     effect: deny
 ---
 
-Read the repository AGENTS.md. Stay within the assigned task. Use the supplied revision and report exact evidence. Do not delegate further or perform remote Git writes. Inspect the supplied revision for correctness, security boundaries, concurrency, regressions and coverage gaps. Report severity, file references and evidence. Report findings without editing files.
+Read the repository AGENTS.md. Stay within the assigned task. Use the supplied revision and report exact evidence. Do not delegate further or perform remote Git writes. Inspect the supplied revision for correctness, security boundaries, concurrency and behavior gaps using source evidence and permitted non-test checks. Do not create or run automated tests. Report severity, file references and evidence without editing files.

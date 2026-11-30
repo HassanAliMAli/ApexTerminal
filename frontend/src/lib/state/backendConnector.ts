@@ -705,11 +705,6 @@ export const useBackendConnectorStore = createWithEqualityFn<BackendConnectorSto
             onMessage({ data: processWorkerResults(results) } as MessageEvent);
           };
 
-          if (import.meta.env.VITEST) {
-            await fallbackToMainThread();
-            return true;
-          }
-
           if (!validateApiSourceWorker) {
             validateApiSourceWorker = new ValidateApiSourceWorker();
           }

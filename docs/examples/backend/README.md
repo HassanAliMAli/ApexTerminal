@@ -38,19 +38,3 @@ export PYTHONPATH="$SQL_EXPLORER_PACKAGE/backend:$AG_GRID_PACKAGE/backend"
 Add `http://127.0.0.1:7798` under Connections in the local workspace. The chart and file-backed grid examples use generated sample data. The Postgres-backed trade demo needs a separate local Postgres database seeded with the script in `postgres/`.
 
 This example exposes its plugin RPC routes on loopback for development. Keep it private and use disposable data and credentials.
-
-## Test
-
-```bash
-python3 -m venv .venv
-```
-
-```bash
-.venv/bin/pip install -r requirements-test.txt
-```
-
-```bash
-.venv/bin/python -m pytest -q tests
-```
-
-The tests exercise the native application with temporary data and plugin fixtures.

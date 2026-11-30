@@ -10,8 +10,8 @@ Change what a `widgets.json` file may contain, and regenerate every file that fo
 ## What you need
 
 - A clone of the repository.
-- Node.js, to run the script in `frontend/` and the Vitest tests.
-- Python, to run the backend's pytest tests.
+- Node.js, to run the script in `frontend/`.
+- Python, to run the backend schema composition command.
 
 ## 1. Edit the contract
 
@@ -27,7 +27,7 @@ From `frontend/`, run:
 node scripts/generate-widgets-schema.ts
 ```
 
-The script writes the kit to `backend-api/backend/api/widget_plugins/widgets_schema_kit.json`. A Vitest test fails when the committed kit is out of date, so the test passes once you have run the script.
+The script writes the kit to `backend-api/backend/api/widget_plugins/widgets_schema_kit.json`.
 
 ## 3. Check the composed schema
 
@@ -37,17 +37,17 @@ The module `backend-api/backend/api/widget_plugins/widgets_schema.py` composes t
 python -m scripts.compose_widgets_schema
 ```
 
-A pytest test fails when the web app's fixture `frontend/tests/mocks/widgets-schema.json` is not the composer's output. Replace the fixture with the output, and the test passes.
+Review the composed schema output against the generated kit.
 
 ## 4. Regenerate the app-builder pages
 
-The script `backend-api/backend/scripts/generate_app_builder_specs.py` generates the pages that the app-builder resources of the MCP servers serve. These pages hold the type catalog, the response of each type, the widget fields, and the parameter fields and header-name rules. The script writes them from the kit between `<!-- generated:<name> -->` markers, and a pytest test fails when a page is out of date.
+The script `backend-api/backend/scripts/generate_app_builder_specs.py` generates the pages that the app-builder resources of the MCP servers serve. These pages hold the type catalog, the response of each type, the widget fields, and the parameter fields and header-name rules. The script writes them from the kit between `<!-- generated:<name> -->` markers.
 
 The pages list only the built-in types, because the plugin types differ between organizations. They point to `workspace://specs/widgets-json-schema` instead, which the user's FINOS Workspace tab answers over the bridge with the organization's composed schema.
 
 ## 5. Keep the schema closed
 
-A test walks the kit and fails when it finds anything open. Every object needs `additionalProperties: false` or a defined value schema, every string needs a `maxLength`, an `enum`, a `const` or a `pattern`, and every array needs `maxItems`. The same walk runs on a plugin's `definition` when the plugin is discovered.
+Keep the kit closed: every object needs `additionalProperties: false` or a defined value schema, every string needs a `maxLength`, an `enum`, a `const` or a `pattern`, and every array needs `maxItems`. The plugin discovery path applies the same constraints to a plugin's `definition`.
 
 ## 6. Regenerate the reference
 

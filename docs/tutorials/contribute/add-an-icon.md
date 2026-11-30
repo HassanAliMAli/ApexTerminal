@@ -41,4 +41,4 @@ A few icons are components of their own in `src/components/Icons.tsx` and the fo
 
 ## Check it
 
-Run `npm run typecheck` to see that the new id is accepted, and `npm run test:unit` for the tests of the icon component. Start the app with `npm run dev` and look at the icon in both themes, because a symbol with a fixed fill color does not follow the theme.
+Run `npm run typecheck` to see that the new id is accepted. Start the app with `npm run dev` and inspect the icon in both themes, because a symbol with a fixed fill color does not follow the theme.

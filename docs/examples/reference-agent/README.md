@@ -27,11 +27,3 @@ node main.ts
 
 Then add `http://localhost:6060` in FINOS Workspace under AI, AI Agents, Add Agent. `PORT`
 sets the port of the TypeScript version.
-
-## Test it
-
-The test starts both versions and checks that they answer alike:
-
-```bash
-PYTHON=python/.venv/bin/python node --test test/parity.test.mjs
-```

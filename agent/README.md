@@ -16,7 +16,6 @@ Built on Node + Hono + the Vercel AI SDK + the Model Context Protocol. Node runs
 - [How it works](#how-it-works) — request flow, result protocol, decoration, citations
 - [Running for many users](#running-for-many-users) — sign-in, roles, limits, isolation, logs and metrics
 - [Extending the agent](#extending-the-agent) — adding a capability
-- [Testing](#testing) — the three tiers
 - [Configuration](#configuration) — environment variables and endpoints
 - [FAQ](#faq) — model selection, Docker + Ollama, common startup errors
 - [License](#license) — Apache-2.0
@@ -41,7 +40,6 @@ npm run dev:all               # agent and MCP server, prefixed/colored logs, --k
 npm run dev:mcp               # MCP server only, on :8787
 
 npm run typecheck             # tsc --noEmit — must be zero errors
-npm test                      # node --test, over tests/ and mcp-server/test
 ```
 
 For an isolated agent development session without a Workspace API, set `AGENT_AUTH=none` in `.env`: every request is then anonymous and nothing is counted (the agent logs a warning). Without it the agent expects the settings of a deployment with users and says which are missing when it starts.
@@ -185,29 +183,12 @@ mcp-server/                    # Optional companion MCP server (port 8787)
         │   └── documents/     # query_documents, list_documents + extract/chunk/retrieve/store
         └── workspace/         # Path B (Claude Desktop) wrappers around the bridge — filtered out for the agent
 
-tests/                         # Tiers 1 + 2 (every PR, mocked LLM)
-├── unit/                      # Pure-function + per-tool tests, mirrors src/ and mcp-server/ layout
-├── integration/agent-loop/    # Loop-level scenarios with mocked LLM
-├── helpers/                   # mock-llm, sse-reader, clear-state
-└── fixtures/
-
-evals/                         # Tier 3 (nightly, real LLM)
-├── runner.ts                  # Orchestrator + summary report
-├── trace.ts                   # Single-shot agent loop capture
-├── cases/                     # widget-selection, tool-routing, sql-analysis, intent,
-│                              # workspace-context, locale, citations, file-widgets,
-│                              # mcp-routing, native-tools, skills, url-context
-├── graders/                   # toolCalled, widgetIdInTopN, argContains, llmJudge, noBadState, ...
-└── runs/<date>/               # Per-trial trace JSONs (gitignored)
-```
-
 ### Tech stack
 
 | Layer | Choice |
 |---|---|
 | Runtime | Node |
 | Package manager | npm |
-| Tests | Node's test runner (`node:test`), with `expect` and `jest-mock` |
 | HTTP | Hono |
 | AI SDK | Vercel AI SDK v6 (OpenAI, OpenRouter, Groq, Ollama) |
 | MCP SDK (server) | `@modelcontextprotocol/sdk` + `@hono/mcp` |
@@ -401,23 +382,9 @@ Decide by where the work needs to run:
 
 Every tool input is a Zod schema, validated with `.parse()` — never a cast. Use `.describe()` on every field; that description is what the LLM sees. After adding or removing a tool, update the tool tables in this README. 
 
-## Testing
+## Development checks
 
-Three tiers. The first two run on every PR with a mocked LLM and are fully deterministic; the third scores real model behavior nightly.
-
-| Tier | What | When | LLM |
-|---|---|---|---|
-| 1 — Unit | Pure functions, MCP tool handlers, parsers, schema converters | Every PR | none |
-| 2 — Integration | Drives `src/agent/loop.ts` and real routes/handlers; only the LLM is mocked (`MockLanguageModelV2`) | Every PR | mocked |
-| 3 — Evals | Drives the real agent loop against a live LLM, scored by deterministic graders + LLM-as-judge | Nightly + pre-release | real |
-
-```bash
-npm test            # Tiers 1 + 2 — gates every PR
-npm run typecheck   # tsc --noEmit — zero errors required
-npm run evals       # Tier 3 — nightly + manual
-```
-
-The guiding rule is **test the result, not the reasoning.** Modern models reach the same outcome by different paths, so we assert on outputs — function returns, mutated context, the SSE events the FINOS Workspace receives, the terminal citation collection — never on which tool fired first or in what order. Behavioral questions ("does the model pick the right widget?") live in `evals/` with pass-rate thresholds across N trials; `tests/` pins contracts that hold regardless of which model runs. The mock LLM is a fixture to drive the loop into an observable state, never the system under test.
+Automated tests and evaluation suites are disabled by project policy unless the owner explicitly authorizes them. For permitted verification, run `npm run typecheck` and review the relevant source changes. CI also runs dependency security checks.
 
 ## Configuration
 

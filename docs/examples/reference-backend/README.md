@@ -28,11 +28,3 @@ node main.ts
 Then connect `http://localhost:5050` in FINOS Workspace under Connections. `APP_ORIGIN`
 sets the web app's address that the backend allows (`http://localhost:3000` by default),
 and `PORT` the port.
-
-## Test it
-
-The test starts both versions and checks that they answer alike:
-
-```bash
-PYTHON=python/.venv/bin/python node --test test/parity.test.mjs
-```

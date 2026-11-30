@@ -2,6 +2,8 @@
 
 This document describes the contribution process and governance policies of the FINOS Workspace project.
 
+> **ApexTerminal repository policy:** This fork is maintained directly on `main`. Commit and push directly to `origin/main` when authorized. Do not require feature branches, worktrees, pull requests or merge reviews. Automated tests are disabled unless the project owner explicitly authorizes them. Preserve history and unrelated branches. The FINOS upstream contribution rules below apply when contributing to the upstream FINOS Workspace project, not to this ApexTerminal fork.
+
 The project is also governed by:
 
 * [Linux Foundation Antitrust Policy](https://www.linuxfoundation.org/antitrust-policy/)

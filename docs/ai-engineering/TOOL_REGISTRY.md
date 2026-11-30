@@ -13,13 +13,10 @@ The user tool prefix is `~/.local/share/apex-ai`. npm tools are under `npm/node_
 | [Semgrep](https://semgrep.dev/docs/getting-started/quickstart) | 1.187.0 | Local static analysis with metrics disabled |
 | [Gitleaks](https://github.com/gitleaks/gitleaks) | 8.30.1 | Redacted local and CI secret detection |
 | [OSV-Scanner](https://github.com/google/osv-scanner) | 2.7.1 | Offline npm and Poetry advisory comparison |
-| [Playwright](https://playwright.dev/) | Frontend lockfile and MCP-bundled 1.66.0-alpha-2026-11-18 | Repeatable browser checks |
-| [Playwright MCP](https://github.com/microsoft/playwright-mcp) | 0.0.86 | Interactive browser verification |
+| [Playwright MCP](https://github.com/microsoft/playwright-mcp) | 0.0.86 | Interactive browser inspection |
 | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) | 1.14.0 | Browser diagnosis |
-| [axe-core](https://github.com/dequelabs/axe-core) | Playwright adapter 4.14.1 | Automated accessibility checks |
 | [GitHub MCP](https://github.com/github/github-mcp-server) | Hosted | Disabled by default, direct read-only smoke passed |
-| [GitHub Actions](https://docs.github.com/actions) | Hosted | Existing checks plus redacted local security scan on develop PRs |
-| [k6](https://github.com/grafana/k6) | 2.4.0 | Loopback load smoke |
+| [GitHub Actions](https://docs.github.com/actions) | Hosted | Security scans, lint, types, reference generation and builds on main |
 | [OpenTelemetry](https://opentelemetry.io/) | Existing agent lockfile | Trace readiness through console or an authorized OTLP endpoint |
 
 Use the CLI from either agent for native quality checks. Start semantic indexing and browser diagnosis on demand. Current status and constraints are in the [verification report](VERIFICATION_REPORT.md).
@@ -30,8 +27,3 @@ Use the CLI from either agent for native quality checks. Start semantic indexing
 |---|---|---|
 | [pre-commit](https://pre-commit.com/) | 4.5.1 | Private tool prefix via `setup-hook` |
 | [Lighthouse](https://github.com/GoogleChrome/lighthouse) | 13.6.0 | Private `quality` npm prefix |
-| [fast-check](https://fast-check.dev/) | 4.11.0 | Private `quality` npm prefix |
-| [StrykerJS](https://stryker-mutator.io/) | 10.1.1 | Private `quality` npm prefix |
-| [Hypothesis](https://hypothesis.readthedocs.io/) | 6.170.17 | Private `quality-python` Python 3.13 environment |
-
-The npm prefix retains its exact manifest and lockfile. Reproduce it with `npm ci --prefix "$HOME/.local/share/apex-ai/quality" --ignore-scripts --no-audit --no-fund` using Node 26. Property and mutation tooling stays outside application dependency graphs until a change needs a project-specific suite.

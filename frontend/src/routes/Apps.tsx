@@ -321,8 +321,7 @@ function MyAppsTab() {
   }, [allTemplates, searchQuery, fuseInstance, options, selectedBackends]);
 
   const isLoading = isLoadingApiSources || isLoadingShared;
-  const showEmptyState =
-    !import.meta.env.VITEST && allTemplates.length === 0 && !isLoading;
+  const showEmptyState = allTemplates.length === 0 && !isLoading;
 
   if (showEmptyState) {
     return (

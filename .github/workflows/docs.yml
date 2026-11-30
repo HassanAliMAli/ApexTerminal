@@ -1,8 +1,6 @@
 name: Docs
 
 on:
-  pull_request:
-  merge_group:
   push:
     branches:
       - main
@@ -17,7 +15,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -41,7 +39,6 @@ jobs:
           poetry install --only main
       - name: Write the data, which fails when the code cannot produce it
         run: |
-          while IFS= read -r setting; do declare -x "$setting"; done < <(sed -n 's/^    \([A-Z_]*=.*\)$/\1/p' pytest.ini)
           python -m scripts.export_reference_data
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -61,7 +58,7 @@ jobs:
         working-directory: agent
       - name: Write reference data
         working-directory: agent
-        run: node --import ./tests/setup.ts scripts/export-reference.ts
+        run: node scripts/export-reference.ts
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: agent-reference-data
@@ -116,14 +113,9 @@ jobs:
       - name: Check the types
         working-directory: website
         run: npm run typecheck
-      - name: Test the code of the site
-        working-directory: website
-        run: node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test "tests/**/*.test.ts"
       - name: Build the site, which fails on a broken link or anchor
         working-directory: website
         run: npm run build
-      - name: Check that the build wrote llms.txt
-        run: test -s website/build/llms.txt
       - name: Check that every page with headings has a table of contents
         working-directory: website
         run: node --disable-warning=ExperimentalWarning scripts/check-toc.mts

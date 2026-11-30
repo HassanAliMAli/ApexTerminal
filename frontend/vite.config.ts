@@ -5,7 +5,7 @@ import { loadEnv, type PluginOption } from "vite";
 import { Mode, plugin as mdPlugin } from "vite-plugin-markdown";
 import { VitePWA } from "vite-plugin-pwa";
 import { viteStaticCopy } from "vite-plugin-static-copy";
-import { defineConfig } from "vitest/config";
+import { defineConfig } from "vite";
 import { configFromEnv } from "./src/lib/runtimeConfigSchema.ts";
 import { paletteValue } from "./scripts/palette.ts";
 
@@ -89,33 +89,6 @@ export default defineConfig(({ mode }) => {
     },
     html: { cspNonce: "VITE_NONCE" },
     worker: { format: "es" },
-    css: process.env.VITEST ? { postcss: { plugins: [] } } : undefined,
-    test: {
-      globals: true,
-      environment: "jsdom",
-      execArgv: ["--no-experimental-webstorage"],
-      setupFiles: "./vitest.setup.ts",
-      css: { include: [/\.css\?raw$/] },
-      exclude: ["**/node_modules/**", "**/dist/**", "**/tests/e2e/**"],
-      coverage: {
-        provider: "v8",
-        reporter: ["text", "json", "html"],
-        exclude: [
-          "**/*.test.ts",
-          "**/*.test.tsx",
-          "**/*.spec.ts",
-          "**/*.spec.tsx",
-          "**/*config*",
-          "**/coverage/**",
-        ],
-      },
-      alias: [
-        {
-          find: /^react-pdf$/,
-          replacement: path.resolve(import.meta.dirname, "tests/mocks/react-pdf.tsx"),
-        },
-      ],
-    },
     plugins: [
       react(),
       VitePWA({

@@ -56,12 +56,6 @@ gcloud-aio-storage = "^9.6.5"
 defusedxml = "^0.7.1"
 
 [tool.poetry.group.dev.dependencies]
-vcrpy = { version = ">=8.3.0", markers = "platform_python_implementation == 'CPython'" }
-pytest = "^9.0.3"
-pytest-mock = "^3"
-pytest-vcr = "^1"
-pytest-env = "^1"
-pytest-asyncio = "^1.3.0"
 types-pymysql = "^1"
 types-pytz = "^2024"
 types-cachetools = "^5"
@@ -95,28 +89,6 @@ select = [
 preview = true
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = [
-    "E402",
-    "I001",
-    "PLC0415",
-    "PLC2701",
-    "PLR0913",
-    "PLR0917",
-    "PLR2004",
-    "PLR6301",
-    "S101",
-    "S105",
-    "S106",
-    "S110",
-    "S311",
-    "S404",
-    "S608",
-    "SIM105",
-]
-"tests/fixtures/native_services.py" = ["S603"]
-"tests/run_browser.py" = ["S603", "PLR0914"]
-"tests/stress/*" = ["T201", "PLR0914", "PLR0915"]
-"tests/test_bridge_load.py" = ["T201", "PLR0914", "PLR0915"]
 "alembic/versions/*" = ["E501", "Q000"]
 "alembic/*" = ["SIM105"]
 "*/__init__.py" = ["F401"]

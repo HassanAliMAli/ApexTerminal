@@ -6,7 +6,7 @@ export OPENSPEC_TELEMETRY=0
 case "${1:-health}" in
   health)
     missing=0
-    for tool in opencode codex node npm uv gh openspec serena context7-mcp ast-grep semgrep gitleaks osv-scanner playwright playwright-mcp chrome-devtools-mcp k6; do
+    for tool in opencode codex node npm uv gh openspec serena context7-mcp ast-grep semgrep gitleaks osv-scanner playwright-mcp chrome-devtools-mcp; do
       if location=$(command -v "$tool"); then
         printf '%-24s %s\n' "$tool" "$location"
       else
@@ -49,9 +49,6 @@ for path, parse in zip(paths, (tomllib.loads, json.loads)):
     done
     exit "$result"
     ;;
-  browser)
-    node scripts/ai-engineering/browser-smoke.cjs
-    ;;
   backup)
     umask 077
     mkdir -p "$root/backups"
@@ -93,7 +90,7 @@ for path, parse in zip(paths, (tomllib.loads, json.loads)):
     osv-scanner scan source --offline -L frontend/package-lock.json -L agent/package-lock.json -L website/package-lock.json -L backend-api/backend/poetry.lock
     ;;
   *)
-    printf 'Usage: bash %s {health|config|mcp|browser|backup|reproduce-npm|init [path]|setup-hook|staged-secrets|secrets|sast|dependencies}\n' "$0" >&2
+    printf 'Usage: bash %s {health|config|mcp|backup|reproduce-npm|init [path]|setup-hook|staged-secrets|secrets|sast|dependencies}\n' "$0" >&2
     exit 2
     ;;
 esac

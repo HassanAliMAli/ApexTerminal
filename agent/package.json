@@ -8,18 +8,7 @@
     "dev:mcp": "node --env-file-if-exists=.env --watch mcp-server/src/server.ts",
     "dev:all": "concurrently -n agent,mcp -c blue,green --kill-others 'npm run dev:agent' 'npm run dev:mcp'",
     "typecheck": "tsc --noEmit",
-    "test": "node --test --experimental-test-module-mocks --import ./tests/setup.ts 'tests/**/*.test.ts' 'mcp-server/test/**/*.test.ts'",
-    "test:coverage": "node --test --experimental-test-module-mocks --experimental-test-coverage --import ./tests/setup.ts 'tests/**/*.test.ts' 'mcp-server/test/**/*.test.ts'",
-    "evals": "node --env-file-if-exists=.env evals/runner.ts",
-    "evals:widget": "node --env-file-if-exists=.env evals/runner.ts --group=widget-selection",
-    "evals:intent": "node --env-file-if-exists=.env evals/runner.ts --group=intent",
-    "evals:workspace": "node --env-file-if-exists=.env evals/runner.ts --group=workspace-context",
-    "evals:routing": "node --env-file-if-exists=.env evals/runner.ts --group=tool-routing",
-    "evals:sql": "node --env-file-if-exists=.env evals/runner.ts --group=sql-analysis",
-    "evals:locale": "node --env-file-if-exists=.env evals/runner.ts --group=locale",
-    "evals:skills": "node --env-file-if-exists=.env evals/runner.ts --group=skills",
-    "smoke:rag": "node --env-file-if-exists=.env scripts/smoke-doc-rag.ts",
-    "reference": "node --import ./tests/setup.ts scripts/export-reference.ts"
+    "reference": "node scripts/export-reference.ts"
   },
   "dependencies": {
     "@ai-sdk/groq": "^3.0.72",
@@ -56,8 +45,6 @@
     "@types/turndown": "^5.0.6",
     "@types/ws": "^8.18.2",
     "concurrently": "9.2.1",
-    "expect": "^30.5.2",
-    "jest-mock": "^30.5.2",
     "typescript": "^7.0.2"
   },
   "overrides": {

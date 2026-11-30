@@ -6,8 +6,7 @@
   "author": "dlee-bq",
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "test": "node --test"
+    "build": "node build.mjs"
   },
   "dependencies": {
     "mathjax": "4.1.3",

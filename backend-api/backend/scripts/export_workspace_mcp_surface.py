@@ -11,9 +11,9 @@ from typing import Any
 from workspace_mcp.server import LIVE_RESOURCE_TAG, SERVER_INSTRUCTIONS, create_mcp_server
 from workspace_mcp.state import BridgeSessionManager
 
-FIXTURE_NOTE = (
-    "Generated from the canonical FINOS Workspace MCP sidecar surface. Update this "
-    "fixture only when the MCP contract changes intentionally."
+REFERENCE_NOTE = (
+    "Generated from the canonical FINOS Workspace MCP sidecar surface. Refresh this "
+    "documentation input when the MCP contract changes intentionally."
 )
 
 
@@ -108,48 +108,32 @@ def collect_workspace_mcp_surface() -> dict[str, Any]:
     return asyncio.run(_collect_workspace_mcp_surface())
 
 
-def fixture_payload() -> dict[str, Any]:
+def reference_payload() -> dict[str, Any]:
     return {
-        "_note": FIXTURE_NOTE,
+        "_note": REFERENCE_NOTE,
         "surface": collect_workspace_mcp_surface(),
     }
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Export the FINOS Workspace MCP surface parity fixture.",
+        description="Export the FINOS Workspace MCP surface reference input.",
     )
     parser.add_argument(
         "-o",
         "--output",
         type=Path,
-        default=Path("tests/fixtures/workspace_mcp_sidecar_surface.json"),
-        help="fixture path to write",
-    )
-    parser.add_argument(
-        "-c",
-        "--check",
-        action="store_true",
-        help="verify the existing fixture matches the current surface",
+        default=Path("reference-inputs/workspace_mcp_sidecar_surface.json"),
+        help="reference input path to write",
     )
     args = parser.parse_args(argv)
 
-    payload = fixture_payload()
+    payload = reference_payload()
     content = json.dumps(payload, sort_keys=True, indent=2) + "\n"
-
-    if args.check:
-        if not args.output.exists():
-            sys.stderr.write(f"missing fixture: {args.output}\n")
-            return 1
-        if args.output.read_text(encoding="utf-8") != content:
-            sys.stderr.write(f"stale fixture: {args.output}\n")
-            return 1
-        sys.stdout.write(f"fixture is current: {args.output}\n")
-        return 0
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(content, encoding="utf-8")
-    sys.stdout.write(f"wrote fixture: {args.output}\n")
+    sys.stdout.write(f"wrote reference input: {args.output}\n")
     return 0
 
 

@@ -18,13 +18,13 @@ npm run reference
 npm start
 ```
 
-The reference pages are generated from data that the backend, the agent and the web app write. Git does not track that data, and `npm run reference` writes it. For the backend, it runs the Python exporter in the backend directory with the reference settings from `pytest.ini`. For the agent and the web app, it runs `npm ci` in `agent` and in `frontend`, which replaces their `node_modules`. The page *How to regenerate the reference data* describes each part. `npm start` serves the site at `http://localhost:3100`, a port that the local stack does not use, so both can run at the same time. Run `npm run typecheck`, `npm test` and `npm run build` before you push. The build fails on a broken link or anchor.
+The reference pages are generated from data that the backend, the agent and the web app write. Git does not track that data, and `npm run reference` writes it. For the backend, it runs the Python exporter in the backend directory with settings from the exporter. For the agent and the web app, it runs their reference exporters directly. The page *How to regenerate the reference data* describes each part. `npm start` serves the site at `http://localhost:3100`, a port that the local stack does not use, so both can run at the same time. Run `npm run typecheck` and `npm run build` before you push. The build fails on a broken link or anchor.
 
 The bundler writes the files that it reads into a folder that it generates, and those files hold the absolute paths of the machine that wrote them, so a run that reads the files of another run cannot resolve them and every page fails to compile. The site therefore keeps the files of the development server in `website/.docusaurus-dev` and the files of the build in `website/.docusaurus`, and the build removes its own folder before it starts.
 
 ## Docs CI
 
-The Docs workflow in `.github/workflows/docs.yml` generates reference data, checks types, runs site tests, builds the site and validates `llms.txt` and the table of contents. Run `npm run serve` to preview the built site locally.
+The Docs workflow in `.github/workflows/docs.yml` generates reference data, checks types, builds the site and validates `llms.txt` and the table of contents. Run `npm run serve` to preview the built site locally.
 
 ## Website dependency updates
 

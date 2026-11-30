@@ -48,7 +48,6 @@ Run the type check, the tests of the site's code and the build:
 
 ```bash
 npm run typecheck
-npm test
 npm run build
 ```
 
@@ -56,7 +55,7 @@ The build fails on a broken link, a broken anchor or a page that no sidebar list
 
 ## How CI builds the site
 
-The Docs workflow in `.github/workflows/docs.yml` runs for pull requests, merge queue checks, and pushes to `main` that touch the docs, the site, or their reference data sources.
+The Docs workflow in `.github/workflows/docs.yml` runs on pushes to `main` and manual dispatch.
 
 1. Three jobs generate reference data from the backend, the agent and the web app.
 2. The build job generates the site data, checks types, runs site tests, builds the site and checks `llms.txt` and the table of contents.

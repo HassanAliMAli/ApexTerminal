@@ -160,14 +160,6 @@ The build writes `dist/plotly-charts/<version>/`, with the version from `package
 It prints the checksum and the version digest. `PLOTLY_BUNDLE=<path>` builds from another
 copy of `plotly-strict.min.js`.
 
-```bash
-npm test
-```
-
-The tests run the exports, the agent context, the rows, and which outlines and whether
-MathJax a figure needs, in Node, typed arrays included. Drawing needs a browser; check it
-on a dashboard, below.
-
 ## Deploy
 
 On a FINOS Workspace deployment (`local/LOCAL_SETUP.md`, "Widget plugins", for your own stack):

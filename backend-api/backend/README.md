@@ -18,7 +18,6 @@ See [DEVELOPMENT_SETUP.md](../DEVELOPMENT_SETUP.md) for native startup and verif
 | `alembic/` | Database migration revisions |
 | `envs/` | Environment files (`.env`) |
 | `scripts/` | Administrative scripts and config |
-| `tests/` | Test suite (`pytest`) |
 | `run.py` | Application entrypoint (Gunicorn + Uvicorn) |
 | `main.py` | FastAPI app factory |
 
@@ -128,8 +127,6 @@ connect from; a client on the internet cannot pick its own address.
 ## Testing
 
 ```bash
-../.venv/bin/python -m pytest
 ```
 
 Requires a running MySQL instance (see [DEVELOPMENT_SETUP.md](../DEVELOPMENT_SETUP.md)).
-Coverage report is generated at `htmlcov/index.html`.

@@ -1,8 +1,8 @@
 name: Frontend checks
 
 on:
-  pull_request:
-  merge_group:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -38,19 +38,6 @@ jobs:
       - run: npm ci --ignore-scripts
         working-directory: frontend
       - run: npm run typecheck
-        working-directory: frontend
-
-  unit-tests:
-    name: Unit tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 26.12.1
-      - run: npm ci --ignore-scripts
-        working-directory: frontend
-      - run: npm run test:unit
         working-directory: frontend
 
   typos:

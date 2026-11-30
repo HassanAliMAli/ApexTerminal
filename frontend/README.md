@@ -10,7 +10,6 @@ The web application of FINOS Workspace: dashboards of widgets that read from the
 - **State**: Zustand, React Query (TanStack Query)
 - **Routing**: React Router
 - **Forms**: React Hook Form, Zod
-- **Testing**: Vitest, Playwright, MSW
 - **Linting and formatting**: Biome
 
 ## Project structure
@@ -36,10 +35,6 @@ src/
 ├── types/                  # Shared types
 └── utils/                  # Utility functions
 
-tests/
-├── unit/                   # Vitest
-├── e2e/                    # Playwright, against a running stack
-└── mocks/                  # MSW handlers and shared mocks
 ```
 
 ## Getting started
@@ -71,19 +66,9 @@ Nginx can serve the runtime build and render `config.js` from environment variab
 
 `app-config.js` has one row per setting in `src/lib/runtimeConfigSchema.ts`, with the variable that sets it and its type (`string`, `bool`, `list` or `theme`), and `nginx.conf` passes each variable to nginx with an `env` line. Adding or removing a setting in the schema means changing both: `node scripts/check-runtime-config.ts` fails when they disagree.
 
-nginx also sends a `Content-Security-Policy` header, which `app-config.js` builds from the same variables and from `CSP_EXTRA_SOURCES` and `CSP_REPORT_ONLY` (its `HEADER_FIELDS`). nginx drops server-level headers in a location that sets its own, so every location with an `add_header` repeats the two policy headers; `tests/unit/appConfigCsp.test.ts` checks that, and that the hash of the plugin shell in `app-config.js` matches `src/plugins/shell/shell.js`.
+nginx also sends a `Content-Security-Policy` header, which `app-config.js` builds from the same variables and from `CSP_EXTRA_SOURCES` and `CSP_REPORT_ONLY` (its `HEADER_FIELDS`). nginx drops server-level headers in a location that sets its own, so every location with an `add_header` repeats the two policy headers; compare the runtime configuration with `src/plugins/shell/shell.js` when either changes.
 
-## Testing
-
-```bash
-npm run test:unit                    # all unit tests
-npm run test:unit -- --coverage      # with a coverage report
-npm run typecheck                    # tsc --noEmit
-npm run test:e2e                     # Playwright, against a running stack
-npx playwright test tests/e2e --ui  # Playwright with its interactive UI
-```
-
-The end-to-end tests sign in to a running stack with an account that exists there; `E2E_USER_EMAIL` and `E2E_USER_PASSWORD` name it, and `E2E_BASE_URL` (default `http://localhost:3000`) says where the stack is. [TESTING.md](./TESTING.md) has the details, along with the testing guide: patterns, mocking, and coverage.
+Automated tests are disabled unless the project owner explicitly authorizes them. Permitted checks include `npm run typecheck`, `npm run build`, and `npm run build:runtime`.
 
 ## Adding icons
 
@@ -96,4 +81,4 @@ All icons live in one sprite, `public/assets/icons/sprite.svg`.
 
 ## Conventions
 
-Custom class names prefixed with an underscore (for example `_elements-left-navbar`) mark HTML elements for selectors and tests. The prefix tells them apart from the classes of frameworks and libraries.
+Custom class names prefixed with an underscore (for example `_elements-left-navbar`) mark HTML elements for stable UI selectors. The prefix tells them apart from the classes of frameworks and libraries.

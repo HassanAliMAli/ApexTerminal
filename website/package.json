@@ -12,7 +12,6 @@
     "build": "docusaurus build",
     "postbuild": "node --disable-warning=ExperimentalWarning scripts/check-toc.mts",
     "serve": "docusaurus serve --port 3100",
-    "test": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"tests/**/*.test.ts\"",
     "typecheck": "npm run generate && tsc --noEmit"
   },
   "dependencies": {

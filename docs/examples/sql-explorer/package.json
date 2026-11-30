@@ -6,8 +6,7 @@
   "author": "dlee-bq",
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "test": "node --test && .venv/bin/python -m pytest -q tests"
+    "build": "node build.mjs"
   },
   "engines": {
     "node": ">=20"

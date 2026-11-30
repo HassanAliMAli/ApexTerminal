@@ -165,10 +165,6 @@ printf '%s' "<the value>" | python -m scripts.workspace_admin plugin secret set 
 | `Widget plugins are off: the API has no WIDGET_PLUGINS_DIR` on `plugin list` | Environment not set | Set `WIDGET_PLUGINS_DIR` to the absolute path of the plugin directory in the API environment. |
 | `The value is empty` on `secret set` | Empty stdin or empty prompt | Pipe a non-empty value; a `printf ''` or a TTY return accidentally sends an empty string. |
 
-## Compose with the three local-dev admins
-
-For concurrent administration tests, use a distinct disposable administrator per tester. The native setup guide creates only the requested primary administrator by default.
-
 ## Reference
 
 - Source: `backend-api/backend/scripts/workspace_admin.py`

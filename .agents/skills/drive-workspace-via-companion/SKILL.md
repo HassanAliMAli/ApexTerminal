@@ -7,9 +7,9 @@ description: 'Drives a running FINOS Workspace from an external AI tool (Claude 
 
 Operate FINOS Workspace through the MCP Companion, not through browser automation, computer-use, screenshots or a screen-reader loop. The Companion exposes the signed-in browser tab as an MCP server so an AI tool outside FINOS Workspace (Claude Desktop, Claude Code, Cursor, Codex, any streamable-HTTP MCP client) reads and changes the user's dashboards through typed tool calls. Reaching for a browser driver to click the sidebar, drag a widget or read an element is the wrong path: eighteen tools cover snapshot, widget library, create, read, update, delete, layout, navigation, backends, apps and agent handoff, each with a schema and a deterministic result. Use them.
 
-The server at `/mcp` on the FINOS Workspace API forwards each tool call to the connected tab, which runs it with the user's session. No tab connected, no call succeeds. The Agent inside the tab uses the same tools over a shorter in-session path (`copilotFunctionCall`, see `agent/AGENTS.md`); a skill telling the in-tab Agent to use the Companion is wrong — this skill is for an external AI tool, including a coding agent that is helping the user build or test against a running stack.
+The server at `/mcp` on the FINOS Workspace API forwards each tool call to the connected tab, which runs it with the user's session. No tab connected, no call succeeds. The Agent inside the tab uses the same tools over a shorter in-session path (`copilotFunctionCall`, see `agent/AGENTS.md`); a skill telling the in-tab Agent to use the Companion is wrong — this skill is for an external AI tool, including a coding agent that is helping the user build against a running stack.
 
-Two implementations live in this repository: the production Python server (`backend-api/backend/workspace_mcp/`) that every deployment uses, and the TypeScript twin in the agent sidecar (`agent/mcp-server/src/bridge/`) that the dev stack can expose for parity tests. Both register the same eighteen tools; only the host origin differs.
+Two implementations live in this repository: the production Python server (`backend-api/backend/workspace_mcp/`) that every deployment uses, and the TypeScript twin in the agent sidecar (`agent/mcp-server/src/bridge/`) that the dev stack can expose for behavioral parity. Both register the same eighteen tools; only the host origin differs.
 
 ## 1. Turn the Companion entry on
 
@@ -19,7 +19,7 @@ Two implementations live in this repository: the production Python server (`back
 | A deployment (`MODE=production`) | `UI_SHOW_COMPANION_MCP_MODE=true` in the web runtime configuration, then regenerate it | off |
 | Agent-side MCP server (`agent-mcp`) | `COMPANION_TOOLS_ENABLED=true` in `agent/.env`, defaults to `false`; registers the eighteen tools, the prompts and the app-builder resources at `/mcp`, and serves its own bridge at `/bridge/session/start`, `/bridge/ws` and `/bridge/health` | off |
 
-- A deployment with the production backend serves `/mcp` from the API; the agent-side `agent-mcp` is only needed for the TypeScript twin, parity tests, or a local stack that runs the sidecar instead of the Python server.
+- A deployment with the production backend serves `/mcp` from the API; the agent-side `agent-mcp` is only needed for the TypeScript twin, local development, or a stack that runs the sidecar instead of the Python server.
 - Confirm the entry: on the main menu of the sidebar, `MCP Companion` is listed.
 
 ## 2. Connect the tab
@@ -140,20 +140,7 @@ Every call is idempotent on the API's request id, so a retry does not run twice.
 
 Revoke when the AI tool is no longer in use, when another person may hold the token, or when the machine is handed over.
 
-## 10. End-to-end test on the dev stack
-
-With the native development stack running, the user signed in and the switch on:
-
-1. Mint a token, copy the `.mcp.json` block, point one AI tool at it.
-2. Ask it: `Take a snapshot of my FINOS Workspace`. Confirm the response names the current dashboard and lists tabs and widgets.
-3. Ask: `List available widgets`. Confirm each entry carries an `origin`.
-4. Ask: `Create a dashboard called MCP Companion test`. Confirm the tab switches to the new empty dashboard.
-5. Ask: `Add a note called Hello with the text "from the companion"`. Confirm a markdown widget appears.
-6. Ask: `Put the note on the left half`. Confirm `update_widget_layout` lands at `x=0 y=2 w=20 h=4` or similar, respecting the 40-column grid and the navigation bar row.
-7. Ask: `Read the dashboard layout`. Confirm positions and widget UUIDs come back.
-8. Ask the AI tool to repeat step 5 with a different `widget_uuid`; confirm the first call did not move the wrong widget.
-
-## 11. Reference
+## 10. Reference
 
 - Concept: `docs/concepts/mcp-companion.md`
 - Feature: `docs/features/mcp-companion/index.mdx`, `docs/features/mcp-companion/security-and-troubleshooting.md`

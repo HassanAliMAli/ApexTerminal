@@ -17,7 +17,7 @@ import { describeCases, describeSchema, describeSet, renameType, typeLabel } fro
 
 type Json = Record<string, any>;
 
-const SURFACE = "backend-api/backend/tests/fixtures/workspace_mcp_sidecar_surface.json";
+const SURFACE = "backend-api/backend/reference-inputs/workspace_mcp_sidecar_surface.json";
 const FASTAPI_ERROR_MODELS = new Set(["HTTPValidationError", "ValidationError"]);
 
 function readJson(path: string): Json {

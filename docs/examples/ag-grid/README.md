@@ -295,26 +295,6 @@ writes `dist/ag-grid/<version>/`: the bundled `entry.js`, `entry.css` (the edito
 theme), DuckDB-WASM's files from the SQL explorer's build (`assets/`), `backend/`, `licenses/` and `plugin.json` with the
 checksum. A version is about 40 MB, most of it DuckDB's binary.
 
-## Test
-
-```bash
-python3 -m venv .venv
-```
-
-```bash
-.venv/bin/pip install -r ../backend/requirements-test.txt
-```
-
-```bash
-npm test
-```
-
-runs the widgets' tests in Node (the helpers, and each widget in jsdom with a real grid: rendering, CSV text, the Copilot
-context, streaming transactions, a fake WebSocket for the live grid and a stub backend for the server-side table) and the
-backend's in pytest. The server-side query tests need a database they may change: set `SQL_EXPLORER_TEST_POSTGRES` to an
-administrator's URL, or `SQL_EXPLORER_TEST_POSTGRES_FILE` to a file holding it, for example of a throwaway container.
-They create a schema and a read-only role of their own and drop them.
-
 ## Deploy
 
 1. Copy `dist/ag-grid/<version>/` into the plugins directory (`WIDGET_PLUGINS_DIR`), as `ag-grid/<version>/`.

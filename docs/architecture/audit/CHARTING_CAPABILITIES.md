@@ -58,14 +58,14 @@ Negative findings are based on the renderer map, plugin manifests, widget schema
 ## Executed checks
 
 - Node 26.12.1 passed both Plotly manifest tests and all 17 Plotly helper tests. These cover theme mapping, typed arrays, figure JSON, CSV, OHLC export, aligned candle/volume rows, source-derived ranges and when SVG export becomes available. The tests mock `document` and do not execute the embedded renderer. [Manifest tests](../../../docs/examples/plotly-charts/test/manifest.test.mjs) · [OHLC and volume fixtures](../../../docs/examples/plotly-charts/test/widget.test.mjs#L114-L149)
-- Vitest 4.1.12 passed all 13 browser host-stream unit tests using test sockets and timers. The suite covers URL conversion, message validation, bounded batching, retry and disposal. The reported results used the frontend working directory so Vite loaded its aliases. [Host-stream unit tests](../../../frontend/tests/unit/plugins/stream.test.ts)
+- Historical audit evidence: Vitest 4.1.12 passed 13 browser host-stream unit tests using test sockets and timers. Those test files and the runner have since been removed under the owner-authorized development policy; this result is not current verification evidence.
 - The example AG Grid live-grid DOM suite did not execute because the isolated example lacked its local `jsdom` dependency. The live-grid behavior above is source evidence. Browser candle interactions, cross-browser performance and mixed chart/widget layouts remain unverified in this review. [AG Grid live-grid tests](../../../docs/examples/ag-grid/test/livegrid.test.mjs)
 
 ```sh
 repo="$PWD"
 "$repo/.native/runtime/node/bin/node" docs/examples/plotly-charts/test/manifest.test.mjs
 "$repo/.native/runtime/node/bin/node" docs/examples/plotly-charts/test/widget.test.mjs
-(cd frontend && PATH="$repo/.native/runtime/node/bin:$PATH" ./node_modules/.bin/vitest run tests/unit/plugins/stream.test.ts)
+This historical command is retained only in the original audit record and is no longer runnable after the owner-authorized removal of automated test infrastructure.
 ```
 
 ## Foundations and constraints for the next architecture phase

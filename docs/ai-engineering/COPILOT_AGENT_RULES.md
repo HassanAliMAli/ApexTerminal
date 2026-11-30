@@ -2,7 +2,7 @@
 
 Copilot agent for the FINOS Workspace: Hono, Node, Vercel AI SDK, MCP. Node strips the types and runs the TypeScript as it is (`node src/server.ts`): no build step. Paths in this guide are relative to `agent/`.
 
-Architecture, tool inventory, file layout, env vars, request flow, the MCP and citation protocols and the test strategy: `agent/README.md`. This section is rules, conventions and gotchas only.
+Architecture, tool inventory, file layout, env vars, request flow, the MCP and citation protocols: `agent/README.md`. This section is rules, conventions and gotchas only.
 
 ### Commands
 
@@ -12,7 +12,7 @@ Architecture, tool inventory, file layout, env vars, request flow, the MCP and c
 | `npm run dev:mcp` | MCP server on `:8787` (`MCP_PORT`) |
 | `npm run dev:all` | Both |
 | `npm run typecheck` | `tsc --noEmit`; must be zero errors |
-| `npm test` | `node --test` over `tests/` and `mcp-server/test/`; must be all green before merge |
+| Automated tests | Disabled unless the project owner explicitly authorizes them |
 
 ### Hard rules: thin harness
 
@@ -64,7 +64,7 @@ The agent owns protocol round-trips, widget tier/parse, citation aggregation, th
 Consume `result.fullStream` and emit live as parts arrive (`src/agent/loop.ts`):
 
 - `text-delta`: held for the step (`pendingText`), never sent as it arrives. At the end of the step, or at its first `tool-call`, `showPendingText` decides by the tool calls alone: a step with a tool call is **reasoning** (one `reasoningStep`, sanitized, at least 15 characters, deduped); a step with none is the **answer**, sent whole through the text sink as `messageChunk`s (`mergeMessageChunks` joins the sink's 4 KB slices). The model must never make text appear token by token, and the loop never classifies text by its content.
-- **Tool calls written into the text** (`<tool_call>{…}</tool_call>`, `<function=…>`, `[TOOL_CALLS]`) become real `tool-call` parts in `src/lib/inline-tool-calls.ts`, a `LanguageModelV3Middleware` that `resolveModel` (`src/lib/providers.ts`) applies unless `AGENT_INLINE_TOOL_CALLS=off`. An unreadable marker, or one naming a tool that is not offered, is dropped, never shown. A new marker format is a row in `FORMATS`, with a test.
+- **Tool calls written into the text** (`<tool_call>{…}</tool_call>`, `<function=…>`, `[TOOL_CALLS]`) become real `tool-call` parts in `src/lib/inline-tool-calls.ts`, a `LanguageModelV3Middleware` that `resolveModel` (`src/lib/providers.ts`) applies unless `AGENT_INLINE_TOOL_CALLS=off`. An unreadable marker, or one naming a tool that is not offered, is dropped, never shown. A new marker format is a row in `FORMATS`; use source review and permitted type checks to verify it.
 - `tool-call`: one `reasoningStep` per call, carrying `tool_call: { tool_name, input }`, which the eval trace runner reads to attribute in-process calls.
 - Drain `artifactQueue` after every part. The SQL family pushes from `execute`; MCP results push from `processMcpResult` on the next re-POST. Message artifacts go out at their `tool-result`; those of `create_artifact` wait for the answer (`deferredAnswerArtifactEvents`).
 - `abort`/`error`, or a thrown stream error: ERROR `reasoningStep` + return.

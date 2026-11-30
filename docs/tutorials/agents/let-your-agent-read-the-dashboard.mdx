@@ -17,7 +17,7 @@ You need:
 
 ## 1. Replace the program
 
-The finished agent is in `docs/examples/reference-agent` of the repository, in Python and in TypeScript, with a test that checks that both answer every request the same way. Replace your program with it:
+The finished agent is in `docs/examples/reference-agent` of the repository, in Python and in TypeScript. Replace your program with either implementation:
 
 <Tabs groupId="language" queryString>
 <TabItem value="python" label="Python">
@@ -505,7 +505,7 @@ data: {"eventType":"ERROR","message":"The agent could not read the request."}
 3. Select the gear in the panel and switch on **Answer in capitals**. Ask again. The answer is in capitals.
 4. Switch off **Follow-up suggestions**. The next answer has no suggested question.
 
-The test of the example checks all of this without a browser: `PYTHON=python/.venv/bin/python node --test test/parity.test.mjs`, run in `docs/examples/reference-agent`.
+The example's Python and TypeScript implementations expose the same documented protocol and can be reviewed side by side.
 
 ## Where to go next
 

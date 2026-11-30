@@ -57,17 +57,4 @@ Read the generated file and change it before you keep it.
 - **Look before you drop what may be gone.** A revision that removes columns inspects the table with `sa.inspect(op.get_bind())` and drops only the columns that are still there, so that it also runs on a database in which a column is already gone.
 - **Write the downgrade for an additive change.** The revisions that add a column or a table drop it again in `downgrade`, and a revision that removes columns or tables often leaves `downgrade` empty.
 
-A revision that moves data, such as one that encrypts a column, runs on the data that deployments hold. Write a test for it with the data that it changes, as the files `tests/test_*_migration.py` do.
-
-## Test the chain and the engines
-
-Run the checks of the migrations from `backend-api/backend`:
-
-```bash
-pytest tests/test_migration_chain.py tests/test_migration_dialects.py
-```
-
-- **`test_migration_chain.py`** checks that every revision names a parent that exists, that no two revisions share a parent and that the chain has exactly one head. The API does not start when there is more than one head. When another branch has added a revision since you started, change your revision's `down_revision` to the new head and run the test again.
-- **`test_migration_dialects.py`** runs the whole chain on a fresh database of each of the three engines, MySQL, PostgreSQL and SQLite, and then reads every table. The MySQL and PostgreSQL tests start isolated native instances. SQLite uses a temporary file.
-
-Then upgrade a database that already holds data, from before your change, to the new head and check that the data survives. [Run the tests](run-the-tests.md) describes the rest of the backend's tests.
+For a data migration, review the transformation against the model and migration history, and verify migration behavior using permitted build and static checks. Automated tests are disabled unless the project owner explicitly authorizes them.

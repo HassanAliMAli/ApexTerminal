@@ -6,7 +6,7 @@ Codex and OpenCode discovered the repository’s specialist roles. Codex delegat
 
 ## Native verification
 
-The [Phase 0 verification record](../../openspec/changes/complete-harness/verification.md) records dependency scans, clean native installs, startup and shutdown, and browser and application tests. The [coverage crosswalk](HARNESS_COVERAGE.md) maps specialist and skill responsibilities.
+The [Phase 0 verification record](../../openspec/changes/complete-harness/verification.md) records historical dependency scans, native installs, startup and shutdown, and browser observations. Automated test infrastructure was later removed under owner authorization; this history does not describe current verification gates. The [coverage crosswalk](HARNESS_COVERAGE.md) maps specialist and skill responsibilities.
 
 ## Security follow-up
 

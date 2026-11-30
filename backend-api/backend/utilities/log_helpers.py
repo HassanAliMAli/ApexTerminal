@@ -3,7 +3,6 @@ import logging
 import re
 import sys
 import traceback
-from os import environ
 from typing import TYPE_CHECKING
 
 from loguru import logger
@@ -123,8 +122,7 @@ class stdoutSink:
         return sys.__stdout__.isatty()
 
 
-if not environ.get("PYTEST_IS_RUNNING"):
-    sys.stdout = stdoutSink()  # type: ignore
+sys.stdout = stdoutSink()  # type: ignore
 
 
 def serialize(record: dict) -> str:

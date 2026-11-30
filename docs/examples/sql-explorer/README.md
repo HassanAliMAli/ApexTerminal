@@ -115,7 +115,7 @@ Starlette 1.8, uvicorn 0.54, psycopg 3.3, DuckDB 1.5.6. The widget: DuckDB-WASM
 1.33.1-dev57.0 (its npm `latest`, with DuckDB v1.5.4) and Apache Arrow 17.0.0, the version
 DuckDB-WASM requires, bundled by esbuild 0.28. Node 20 or later for the build.
 
-## Build and test
+## Build
 
 ```bash
 npm run build
@@ -129,24 +129,6 @@ with the checksum. The extensions come from DuckDB's extension repository for th
 inside DuckDB-WASM (v1.5.4), checked against SHA-256s pinned in `build.mjs` and kept in
 `.cache/`. It prints the checksum and the version digest; the backend reports the same
 digest from the files it runs. A version is about 40 MB, most of it DuckDB's binary.
-
-```bash
-python3 -m venv .venv
-```
-
-```bash
-.venv/bin/pip install -r ../backend/requirements-test.txt
-```
-
-```bash
-npm test
-```
-
-runs the widget's tests in Node, completion among them against DuckDB-WASM's Node build
-with the same binary and extensions (from `.cache/`, so build first; nothing is
-downloaded), and the backend's in pytest. The Postgres tests need a
-database they may change: set `SQL_EXPLORER_TEST_POSTGRES` to an administrator's URL, or
-`SQL_EXPLORER_TEST_POSTGRES_FILE` to a file holding it, using a disposable native PostgreSQL instance. Without a URL the PostgreSQL-specific tests are skipped.
 
 ## Deploy
 
