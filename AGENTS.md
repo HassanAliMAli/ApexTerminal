@@ -29,7 +29,7 @@ Task playbooks live in `.agents/skills/<name>/SKILL.md`. Load the one that match
 |---|---|
 | `install-locally` | Run the native development stack on a workstation |
 | `develop-plugins` | Build, validate, approve and try a widget plugin against a local stack |
-| `contribute` | Branch, run the checks, sign off, open a pull request |
+| `contribute` | Run contribution checks and sign off changes |
 
 ## Commands
 
