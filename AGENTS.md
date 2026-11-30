@@ -74,22 +74,21 @@ Task playbooks live in `.agents/skills/<name>/SKILL.md`. Load the one that match
 
 ApexTerminal uses `origin/main` as its permanent branch. Keep synchronization with FINOS out of the ordinary development workflow.
 
-- Check the current branch first. Create a short-lived feature branch from the latest `origin/main` for each change.
+- Work on `main` and push completed work directly to `origin/main`. Do not create pull requests.
+- Before starting work, check the branch and working tree and synchronize `main` with `origin/main` without discarding local changes.
+- After each completed task, commit the change with sign-off and push `main` to `origin`. Run the applicable checks before pushing, respecting any explicit instruction not to run tests.
+- Keep commits focused on the requested work and preserve unrelated changes.
 
 ```bash
-git fetch origin && git switch --no-track -c feature/<short-name> origin/main
+git fetch origin && git switch main && git pull --ff-only origin main
 ```
 
-- Name branches `feature/<short-name>`: lowercase, hyphenated.
-- Open pull requests into `main` and merge only after applicable checks pass. Delete each feature branch after confirming its changes reached `main`.
-- Commit with `git commit -s`. The only trailer is the committer's own `Signed-off-by`; the DCO check fails a pull request with an unsigned commit (`CONTRIBUTING.md`).
-- Push and open pull requests only when asked:
+- Commit with `git commit -s`. The only trailer is the committer's own `Signed-off-by`.
+- Push the completed commit directly:
 
 ```bash
-gh pr create --base main
+git push origin main
 ```
-
-- A pull request description must not be empty; `.github/workflows/pr-description.yml` fails on an empty one.
 
 ## Copilot agent
 
