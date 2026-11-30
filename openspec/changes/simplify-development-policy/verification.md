@@ -23,4 +23,4 @@ Automated tests were not run, in accordance with the owner's instruction.
 - Poetry lock regeneration: Poetry 2.3.2 is unavailable and cannot be fetched because network access is unavailable. The lock package graph and content hash were updated and parsed locally; a Poetry-generated lock remains unverified.
 - CycloneDX SBOM regeneration: no CycloneDX generator is installed and network access is unavailable. Existing generated snapshots were preserved and are stale relative to the removed test dependencies.
 - GitHub rulesets endpoint returned no rulesets. Branch protection returned HTTP 403 for lack of repository-administration permission; no GitHub settings were changed.
-- Direct push outcome is pending.
+- Direct push succeeded: commit `52dfae1` is on `origin/main`.

@@ -8,4 +8,4 @@
 - [x] Remove pytest and VCR tooling from the Python lock graph and update Poetry's content hash; verify parsed lock data and hash locally.
 - [ ] Regenerate CycloneDX snapshots with their supported generator.
 - [x] Verify final source and dependency changes with available permitted non-test checks.
-- [ ] Commit and push directly to `main` if GitHub permits the authorized operation.
+- [x] Commit and push directly to `main`; GitHub accepted the push without changing branch-protection settings.
