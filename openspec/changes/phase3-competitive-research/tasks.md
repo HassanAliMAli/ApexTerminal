@@ -1,0 +1,5 @@
+- [x] Read Phase 2 architecture, charting, inventory, component decisions and performance evidence.
+- [x] Research current competitor and technology documentation, including licensing and selected user feedback.
+- [x] Write the eight requested research deliverables.
+- [x] Cross-check evidence, priorities and unresolved questions against primary sources and independent reviews.
+- [x] Review final diff and permitted non-test verification; commit and push to main.
