@@ -34,6 +34,7 @@ const config: Config = {
         exclude: [
           "ai-engineering/**",
           "engineering/**",
+          "architecture/audit/**",
           "examples/**",
           "**/_*.{js,jsx,ts,tsx,md,mdx}",
           "**/_*/**",
