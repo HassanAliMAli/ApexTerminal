@@ -67,7 +67,8 @@ Task playbooks live in `.agents/skills/<name>/SKILL.md`. Load the one that match
 - A new agent environment variable is described in `agent/src/lib/env-reference.ts`; a test fails without it.
 - Never commit `.env` files, `user_create.json`, `backend-api/backend/scripts/cfgs/config.toml`, secrets, `local_storage/` or `widget-plugins/`.
 - Keep changes to the files the task needs. No unrelated formatting changes.
-- Run the checks for every part you changed before you commit.
+- Do not add, modify, or run tests of any kind unless the user explicitly asks for tests.
+- Run applicable non-test checks for every part you changed before you commit.
 - `MODE=local` lets the API accept a private or plain `http` address from any user for a data backend, an agent or an MCP server, and lets a superuser develop a new version of an approved widget plugin in place. Deployments set `MODE=production`.
 
 ## Git
